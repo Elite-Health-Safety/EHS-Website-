@@ -79,15 +79,15 @@ const GROUPS = [
     title: 'Assessments & site inspections',
     blurb: 'Identify the hazards, evidence your compliance, and keep your people safe.',
     items: [
-      { code: 'SITE_VISIT' },
-      { code: 'INSPECTION_DAY', unit: 'per day' },
-      { code: 'GEN_RA' },
-      { code: 'COSHH' },
-      { code: 'DSE', name: 'DSE workstation assessment' },
-      { code: 'LEGIONELLA' },
-      { code: 'SPECIALIST' },
+      { quote: true, code: 'SITE_VISIT' },
+      { quote: true, code: 'INSPECTION_DAY', unit: 'per day' },
+      { quote: true, code: 'GEN_RA' },
+      { quote: true, code: 'COSHH' },
+      { quote: true, code: 'DSE', name: 'DSE workstation assessment' },
+      { quote: true, code: 'LEGIONELLA' },
+      { quote: true, code: 'SPECIALIST' },
       // Catalogue description: "up to 10 people a visit".
-      { code: 'DRUG_ALCOHOL', unit: 'per visit' },
+      { quote: true, code: 'DRUG_ALCOHOL', unit: 'per visit' },
     ],
   },
   {
@@ -95,20 +95,20 @@ const GROUPS = [
     title: 'Policies, documents & advice',
     blurb: "The paperwork that proves you're compliant, written clearly and kept current.",
     items: [
-      { code: 'POLICY_WRITTEN', name: 'Health & safety policy, written' },
-      { code: 'RAMS_WRITTEN', name: 'RAMS, written' },
-      { code: 'CPP_WRITTEN', name: 'Construction phase plan, written' },
-      { code: 'POLICY_REVIEW', name: 'Policy & document review or update' },
-      { code: 'RAMS_REVIEW' },
-      { code: 'MGMT_REVIEW' },
-      { code: 'INCIDENT' },
-      { code: 'CONSULTANCY' },
-      { code: 'CDM' },
-      { code: 'RIDDOR_REPORT' },
-      { code: 'SSIP', name: 'SSIP, SafeContractor or CHAS application' },
-      { code: 'SSIP_RENEWAL' },
-      { code: 'ISO_PQQ', name: 'ISO standards & PQQ support' },
-      { code: 'ISO_AUDIT' },
+      { quote: true, code: 'POLICY_WRITTEN', name: 'Health & safety policy, written' },
+      { quote: true, code: 'RAMS_WRITTEN', name: 'RAMS, written' },
+      { quote: true, code: 'CPP_WRITTEN', name: 'Construction phase plan, written' },
+      { quote: true, code: 'POLICY_REVIEW', name: 'Policy & document review or update' },
+      { quote: true, code: 'RAMS_REVIEW' },
+      { quote: true, code: 'MGMT_REVIEW' },
+      { quote: true, code: 'INCIDENT' },
+      { quote: true, code: 'CONSULTANCY' },
+      { quote: true, code: 'CDM' },
+      { quote: true, code: 'RIDDOR_REPORT' },
+      { quote: true, code: 'SSIP', name: 'SSIP, SafeContractor or CHAS application' },
+      { quote: true, code: 'SSIP_RENEWAL' },
+      { quote: true, code: 'ISO_PQQ', name: 'ISO standards & PQQ support' },
+      { quote: true, code: 'ISO_AUDIT' },
     ],
   },
   {
@@ -118,14 +118,14 @@ const GROUPS = [
       'Every employer must have competent health and safety help. We can be named as yours, on a rolling monthly agreement you can stop with a month\'s notice.',
     items: [
       // Monthly fee for 5 to 10 staff, from the catalogue. Other bands below.
-      { code: 'CP_APPOINT', name: 'Named competent person (5 to 10 staff)', unit: 'a month',
+      { code: 'CP_APPOINT', name: 'Named competent person', unit: 'a month', fromPrice: 75,
         detail: 'We are named as your competent person, with phone and email advice on quick questions. A one-off set-up review of your policy and risk assessments comes first. Visits, documents and longer advice are charged as you need them.' },
     ],
     // Interim (15 Dec 2026): the staff bands and set-up fees were agreed by Reiss
     // on 15 Dec but are not yet in the portal catalogue (PO85 build). Move these
     // figures into the catalogue and out of this file when the build lands.
     footnote:
-      'By staff numbers, ex VAT: 1 to 4 staff £75 a month, set-up review £95. 5 to 10 staff £95 a month, set-up review £195. 11 to 25 staff £150 a month, set-up review £295. 26 to 50 staff £210 a month, set-up review £395. Over 50 staff, quoted.',
+      'Priced by the size of your business, with a one-off set-up review when you start. We confirm your price after a short call.',
   },
   {
     id: 'training',
@@ -167,12 +167,13 @@ export const serviceGroups = GROUPS.map((g) => ({
         name: item.name || row.title,
         detail: item.detail || row.description || '',
         // The public figure, never the raw net - see the VAT note above.
-        price: displayPrice(row.adhoc_price),
-        net: row.adhoc_price,
-        from: row.price_from,
+        quote: item.quote === true,
+        price: item.quote ? null : displayPrice(item.fromPrice ?? row.adhoc_price),
+        net: item.quote ? null : (item.fromPrice ?? row.adhoc_price),
+        from: item.fromPrice != null ? true : row.price_from,
         // ?? not || so an explicit '' can suppress a misleading unit. As in the
         // brochure, a "from" price drops a bare "each".
-        unit: item.unit ?? (row.price_from && label === 'each' ? '' : label),
+        unit: item.quote ? '' : (item.unit ?? (row.price_from && label === 'each' ? '' : label)),
         memberDiscountPct: row.member_discount_pct,
       };
     })

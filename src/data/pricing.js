@@ -95,15 +95,37 @@ const GROUPS = [
     title: 'Policies, documents & advice',
     blurb: "The paperwork that proves you're compliant, written clearly and kept current.",
     items: [
-      { code: 'POLICY_REVIEW' },
+      { code: 'POLICY_WRITTEN', name: 'Health & safety policy, written' },
+      { code: 'RAMS_WRITTEN', name: 'RAMS, written' },
+      { code: 'CPP_WRITTEN', name: 'Construction phase plan, written' },
+      { code: 'POLICY_REVIEW', name: 'Policy & document review or update' },
       { code: 'RAMS_REVIEW' },
       { code: 'MGMT_REVIEW' },
       { code: 'INCIDENT' },
       { code: 'CONSULTANCY' },
       { code: 'CDM' },
+      { code: 'RIDDOR_REPORT' },
+      { code: 'SSIP', name: 'SSIP, SafeContractor or CHAS application' },
+      { code: 'SSIP_RENEWAL' },
       { code: 'ISO_PQQ', name: 'ISO standards & PQQ support' },
       { code: 'ISO_AUDIT' },
     ],
+  },
+  {
+    id: 'competent-person',
+    title: 'Competent person retainer',
+    blurb:
+      'Every employer must have competent health and safety help. We can be named as yours, on a rolling monthly agreement you can stop with a month\'s notice.',
+    items: [
+      // Monthly fee for 5 to 10 staff, from the catalogue. Other bands below.
+      { code: 'CP_APPOINT', name: 'Named competent person (5 to 10 staff)', unit: 'a month',
+        detail: 'We are named as your competent person, with phone and email advice on quick questions. A one-off set-up review of your policy and risk assessments comes first. Visits, documents and longer advice are charged as you need them.' },
+    ],
+    // Interim (15 Dec 2026): the staff bands and set-up fees were agreed by Reiss
+    // on 15 Dec but are not yet in the portal catalogue (PO85 build). Move these
+    // figures into the catalogue and out of this file when the build lands.
+    footnote:
+      'By staff numbers, ex VAT: 1 to 4 staff £75 a month, set-up review £95. 5 to 10 staff £95 a month, set-up review £195. 11 to 25 staff £150 a month, set-up review £295. 26 to 50 staff £210 a month, set-up review £395. Over 50 staff, quoted.',
   },
   {
     id: 'training',

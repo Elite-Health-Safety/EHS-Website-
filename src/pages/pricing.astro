@@ -14,13 +14,13 @@ if (missingCodes.length) {
 ---
 <Base
   title="Health & Safety Pricing Glasgow | What It Costs | Elite H&S"
-  description="Clear prices for fire risk assessments, risk assessments, H&S advice and accredited training in Glasgow and Scotland, plus Elite Assured membership for ongoing support. Fixed quote before any work begins."
+  description="Fire risk assessments, first aid and health and safety training prices in Glasgow and Scotland, plus quotes tailored to your business for advice, assessments and documents. Fixed price in writing before any work begins."
   canonical="https://elitehealthandsafety.co.uk/pricing/">
 
   <PageHero
-    eyebrow="Services & indicative costs"
-    title="Practical health & safety support, priced with no surprises"
-    lead="A clear guide to what our services cost, so you can budget before you pick up the phone. These are real working rates, not teasers. Your final fixed price is confirmed in writing once we've scoped the job."
+    eyebrow="Services & prices"
+    title="Practical health & safety support, quoted to fit your business"
+    lead="Every business is different, so most of our work is quoted to fit what you actually need. Where a price is fixed, it is shown here. Tell us what you need and we will send you a fixed price in writing before any work starts."
     ctaText="Get a fixed quote"
     cta2Text="Free compliance check"
     cta2Href="/compliance-checklist/" />
@@ -46,8 +46,9 @@ if (missingCodes.length) {
                 {item.detail && <div class="prow-detail">{item.detail}</div>}
               </div>
               <div class="prow-price">
-                <b>{item.from ? 'from ' : ''}{gbp(item.price)}</b>
-                {item.unit && <span>{item.unit}</span>}
+                {item.quote
+                  ? <b><a href="/contact-us/">Get a quote</a></b>
+                  : <><b>{item.from ? 'from ' : ''}{gbp(item.price)}</b>{item.unit && <span>{item.unit}</span>}</>}
               </div>
             </div>
           ))}
@@ -93,10 +94,6 @@ if (missingCodes.length) {
           <p>Membership levels are tailored to your sites, headcount and sector, and we are
             currently updating them, so we would rather quote you properly than publish a number
             that does not fit your business.</p>
-          {contractVisitRate && (
-            <p>Site inspections in a membership programme are <b>{gbp(displayPrice(contractVisitRate))} a visit</b>{vatEnabled ? ' ex VAT' : ''}{adhocVisitRate ? `, against ${gbp(displayPrice(adhocVisitRate))} for a one-off visit` : ''}.
-              Travel outside our home area is charged at cost.</p>
-          )}
           <p><b>Tell us what you have and we will recommend the right level with a fixed monthly
             price.</b></p>
           <div class="ck-cta-row">
